@@ -1,7 +1,47 @@
-# Basket Builder SCO package
+# Basket Builder
 
-This package installs the eight warehouse classes in namespace SC. The full Basket Builder source includes the data loader, gateway and dashboard.
+## TL;DR
 
-In an SCO terminal with IPM enabled for SC, open the IPM prompt and run `load /path/to/unpacked-project -v`. Return to the SC terminal and run `write ##class(%Dictionary.CompiledClass).%ExistsId("Holiday.Shift")`. A result of 1 confirms the class was compiled. Repeat with `Holiday.WeatherService` to check the observation service.
+Sam manages the packing shift at CrunchCo Distribution. Basket Builder matches retailer orders to basket recipes, usable inventory, expected deliveries and the time available. **Today’s Tasks** puts the work in order for him. Sam confirms receipts, follows up with suppliers and inspects stock that needs a decision.
 
-[Open the Monday dashboard](https://basket-builder-monday-shift.plaincarrot32.chatgpt.site)
+## Follow Sam’s Monday shift
+
+1. [Open the Monday dashboard](https://basket-builder-monday-shift.plaincarrot32.chatgpt.site) on a desktop, tablet or phone. Open **Today’s Tasks** to see how the work fits into Sam’s eight-hour shift. The Monday replay uses Friday’s inventory and assumes no intervening receipts. Changes in the standalone demo stay in that browser.
+2. [Watch the narrated Monday walkthrough](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.mp4) or [download the English captions](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.srt). If the video downloads, open it in your usual video player. Keep the captions beside the video to use them locally.
+3. Open **Supplier delivery performance** to follow an incoming shipment back to the orders that need it. The original promise measures supplier performance. A revised arrival estimate helps Sam plan when the stock will be available.
+4. Open **Weather** to trace an outdoor humidity warning. Sam checks the packing room and inspects the affected lots before recording any stock recovered.
+
+## Install and verify the shared warehouse
+
+[Download the complete warehouse source and setup guides](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Warehouse.zip) and extract the ZIP into its own folder. Open `START-HERE.md` there. The full installation uses Git, Python 3.11, Node.js 20 or later and Docker Compose v2 with Linux containers. Allow ports 11972 and 52774 on the host. A first installation needs internet access for the software and the warehouse snapshot.
+
+From the extracted folder, follow **Install the warehouse on Windows or Linux** in `README.md`. The installation runner is `review_live.py`. It loads the data and checks the result. Expect 120 new inventory rows, 16 successful product picks and eight products with no eligible lot. The guide gives the dashboard address, the location of the generated password and the commands to stop and resume the warehouse.
+
+To share one shift across devices, follow `docs/shared-warehouse.md`. Open the same installed warehouse on each device. To check the underlying business rules, see `docs/supplier-performance.md` for delivery scoring, `weather/README.md` for alerts, and `evidence/data-setup-recovery.md` for the snapshot.
+
+### Install just the native classes
+
+This repository also contains the eight-class IPM module. From an SCO terminal with IPM enabled in namespace `SC`, open the IPM prompt and run `load /path/to/unpacked-project -v` with the path to the unpacked module. Return to the SC terminal and run `write ##class(%Dictionary.CompiledClass).%ExistsId("Holiday.Shift")`. A result of 1 confirms compilation. Repeat with `Holiday.WeatherService`.
+
+## Review the Power BI report
+
+[View the supplier report screenshot](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/powerbi-prairie-crunch.png) or [download the native Power BI project](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Power-BI.zip). Extract the ZIP, keep its folders together and open `powerbi/Basket Builder.pbip` in Power BI Desktop on Windows. For data refresh, install the shared warehouse first and follow `powerbi/README.md` inside the download. The dashboard is where Sam records shift actions. Power BI provides a reporting view of those actions and the underlying warehouse data.
+
+## Technology Bonus Table
+
+A plus marks a claim with supporting evidence. File paths below refer to the [warehouse source download](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Warehouse.zip).
+
+| Bonus Title | Proof | Added |
+|---|---|---|
+| Build Your Own Dataset | `weather/harrisburg.csv` and `weather/README.md` show how 288 outdoor observations relate to seven warehouse humidity alerts. | + |
+| Business Intelligence Visualization | [Power BI project](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Power-BI.zip) and [supplier report screenshot](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/powerbi-prairie-crunch.png). Filter to Prairie Crunch Snacks to inspect receipts due this shift. | + |
+| Embedded Python | [Weather service](https://github.com/mrtandmilo/basket-builder-ipm/blob/main/src/cls/Holiday/WeatherService.cls) and `weather/logger-example.edn` show the warehouse observation and logger workflows. | + |
+| Docker Container Usage | `compose.yaml`, `START-HERE.md` and `review_live.py` provide the SCO installation and warehouse checks. | + |
+| IPM Package Deployment | [Module manifest](https://github.com/mrtandmilo/basket-builder-ipm/blob/main/module.xml). Public registry publication and installation from that registry await verification. | |
+| Online Demo | [Monday shift dashboard](https://basket-builder-monday-shift.plaincarrot32.chatgpt.site). Begin with Today’s Tasks. | + |
+| Implement an InterSystems Community Idea | [EDN support in IRIS](https://ideas.intersystems.com/ideas/DP-I-144). See `weather/logger-example.edn` and the logger import check in `check_shared_shift.py`. | + |
+| Find a Bug in Supply Chain Orchestrator | No qualifying reproducible product defect recorded. | |
+| Complete the Survey | Microsoft Forms confirmed receipt on 14 December 2026 for the submission identifying the Basket Builder repository. | + |
+| First Article on Developer Community | Supplier performance and retailer orders. Publication pending. | |
+| Second Article on Developer Community | Outdoor humidity and warehouse stock checks. Publication pending. | |
+| Video | [Sam’s Monday walkthrough](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.mp4) and [English captions](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.srt). | + |
