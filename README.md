@@ -6,10 +6,10 @@ Sam manages the packing shift at CrunchCo Distribution. Basket Builder matches r
 
 ## Follow Sam’s Monday shift
 
-1. [Open the Monday dashboard](https://basket-builder-monday-shift.plaincarrot32.chatgpt.site) on a desktop, tablet or phone. Open **Today’s Tasks** to see how the work fits into Sam’s eight-hour shift. The Monday replay uses Friday’s inventory and assumes no intervening receipts. Changes in the standalone demo stay in that browser.
+1. [Open the Monday dashboard](https://mrtandmilo.github.io/basket-builder-ipm/) on a desktop, tablet or phone. Open **Today’s Tasks** to see how the work fits into Sam’s eight-hour shift. The Monday replay uses Friday’s inventory and assumes no intervening receipts. Changes in the standalone demo stay in that browser.
 2. [Watch the narrated Monday walkthrough](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.mp4) or [download the English captions](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.srt). If the video downloads, open it in your usual video player. Keep the captions beside the video to use them locally.
 3. Open **Supplier delivery performance** to follow an incoming shipment back to the orders that need it. The original promise measures supplier performance. A revised arrival estimate helps Sam plan when the stock will be available.
-4. Open **Weather** to trace an outdoor humidity warning. Sam checks the packing room and inspects the affected lots before recording any stock recovered.
+4. Open **Weather** to trace an outdoor humidity warning. Sam checks the packing room and inspects the affected lots before recording any stock recovered. Open **Waste saved this week** under Inventory to see the estimated value of confirmed recoveries and follow each reference back to its lot.
 
 ## Install and verify the shared warehouse
 
@@ -38,7 +38,7 @@ A plus marks a claim with supporting evidence. File paths below refer to the [wa
 | Embedded Python | [Weather service](https://github.com/mrtandmilo/basket-builder-ipm/blob/main/src/cls/Holiday/WeatherService.cls) and `weather/logger-example.edn` show the warehouse observation and logger workflows. | + |
 | Docker Container Usage | `compose.yaml`, `START-HERE.md` and `review_live.py` provide the SCO installation and warehouse checks. [Verified installation and dashboard test on Ubuntu](https://github.com/mrtandmilo/basket-builder-ipm/actions/runs/49316296459). | + |
 | IPM Package Deployment | [Module manifest](https://github.com/mrtandmilo/basket-builder-ipm/blob/main/module.xml). [Published registry package 0.2.0](https://pm.community.intersystems.com/download/holiday-shift/-/holiday-shift-0.2.0.tgz). The archive contains the manifest and all eight classes. Run `install holiday-shift` at the IPM prompt in `SC`, then use the class checks above. | + |
-| Online Demo | [Monday shift dashboard](https://basket-builder-monday-shift.plaincarrot32.chatgpt.site). Begin with Today’s Tasks. | + |
+| Online Demo | [Monday shift dashboard](https://mrtandmilo.github.io/basket-builder-ipm/). Begin with Today’s Tasks. | + |
 | Implement an InterSystems Community Idea | [EDN support in IRIS](https://ideas.intersystems.com/ideas/DP-I-144). See `weather/logger-example.edn` and the logger import check in `check_shared_shift.py`. | + |
 | Find a Bug in Supply Chain Orchestrator | Two reproducible SCO Workbench dashboard bugs reported: [#105 — column chart omits the top-N disclosure](https://github.com/intersystems-community/sco-bug-reports/issues/105) and [#106 — Diverging Bar drops the second series](https://github.com/intersystems-community/sco-bug-reports/issues/106). [Tested revision, reproduction steps and results](materials/sco-workbench-chart-checks.md). | + |
 | Complete the Survey | Microsoft Forms confirmed receipt on 14 December 2026 for the submission identifying the Basket Builder repository. | + |
