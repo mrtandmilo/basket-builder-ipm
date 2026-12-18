@@ -42,6 +42,6 @@ A plus marks a claim with supporting evidence. File paths below refer to the [wa
 | Implement an InterSystems Community Idea | [EDN support in IRIS](https://ideas.intersystems.com/ideas/DP-I-144). See `weather/logger-example.edn` and the logger import check in `check_shared_shift.py`. | + |
 | Find a Bug in Supply Chain Orchestrator | No qualifying reproducible product defect recorded. | |
 | Complete the Survey | Microsoft Forms confirmed receipt on 14 December 2026 for the submission identifying the Basket Builder repository. | + |
-| First Article on Developer Community | Supplier performance and retailer orders. Publication pending. | |
+| First Article on Developer Community | [Which supplier should Sam call?](https://community.intersystems.com/post/planning-packing-shift-basket-builder-which-supplier-should-sam-call) Submitted to Developer Community and awaiting moderation. | + |
 | Second Article on Developer Community | Outdoor humidity and warehouse stock checks. Publication pending. | |
 | Video | [Sam’s Monday walkthrough](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.mp4) and [English captions](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.srt). | + |
