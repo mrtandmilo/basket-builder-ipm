@@ -21,7 +21,7 @@ To share one shift across devices, follow `docs/shared-warehouse.md`. Open the s
 
 ### Install just the native classes
 
-This repository also contains the eight-class IPM module. From an SCO terminal with IPM enabled in namespace `SC`, open the IPM prompt and run `load /path/to/unpacked-project -v` with the path to the unpacked module. Return to the SC terminal and run `write ##class(%Dictionary.CompiledClass).%ExistsId("Holiday.Shift")`. A result of 1 confirms compilation. Repeat with `Holiday.WeatherService`.
+This repository also contains the eight-class IPM module. From an SCO terminal with IPM enabled in namespace `SC`, open the IPM prompt and run `install holiday-shift`. For an offline source installation, use `load /path/to/unpacked-project -v` with the path to the unpacked module. Return to the SC terminal and run `write ##class(%Dictionary.CompiledClass).%ExistsId("Holiday.Shift")`. A result of 1 confirms compilation. Repeat with `Holiday.WeatherService`.
 
 ## Review the Power BI report
 
@@ -37,7 +37,7 @@ A plus marks a claim with supporting evidence. File paths below refer to the [wa
 | Business Intelligence Visualization | [Power BI project](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Power-BI.zip) and [supplier report screenshot](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/powerbi-prairie-crunch.png). Filter to Prairie Crunch Snacks to inspect receipts due this shift. | + |
 | Embedded Python | [Weather service](https://github.com/mrtandmilo/basket-builder-ipm/blob/main/src/cls/Holiday/WeatherService.cls) and `weather/logger-example.edn` show the warehouse observation and logger workflows. | + |
 | Docker Container Usage | `compose.yaml`, `START-HERE.md` and `review_live.py` provide the SCO installation and warehouse checks. [Verified installation and dashboard test on Ubuntu](https://github.com/mrtandmilo/basket-builder-ipm/actions/runs/49316296459). | + |
-| IPM Package Deployment | [Module manifest](https://github.com/mrtandmilo/basket-builder-ipm/blob/main/module.xml). Public registry publication and installation from that registry await verification. | |
+| IPM Package Deployment | [Module manifest](https://github.com/mrtandmilo/basket-builder-ipm/blob/main/module.xml). [Published registry package 0.2.0](https://pm.community.intersystems.com/download/holiday-shift/-/holiday-shift-0.2.0.tgz). The archive contains the manifest and all eight classes. Run `install holiday-shift` at the IPM prompt in `SC`, then use the class checks above. | + |
 | Online Demo | [Monday shift dashboard](https://basket-builder-monday-shift.plaincarrot32.chatgpt.site). Begin with Today’s Tasks. | + |
 | Implement an InterSystems Community Idea | [EDN support in IRIS](https://ideas.intersystems.com/ideas/DP-I-144). See `weather/logger-example.edn` and the logger import check in `check_shared_shift.py`. | + |
 | Find a Bug in Supply Chain Orchestrator | No qualifying reproducible product defect recorded. | |
