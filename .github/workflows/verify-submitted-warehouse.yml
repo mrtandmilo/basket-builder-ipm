@@ -30,3 +30,36 @@ jobs:
         run: |
           python -m pip install playwright
           python -u check_dashboard.py
+      - name: Compare native SCO issue details with the stored warehouse records twice
+        working-directory: warehouse
+        run: |
+          python - <<'PY'
+          import base64
+          import json
+          from pathlib import Path
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+
+          import iris.dbapi
+
+          password = Path(".review-runtime/password").read_text().strip()
+          db = iris.dbapi.connect("127.0.0.1:11972/SC", "SuperUser", password)
+          cursor = db.cursor()
+          cursor.execute("SELECT uid, status, impactedObjectId, resolutionNote FROM SC_Data.Issue WHERE triggerObjectId=?", ("HolidayWarehouseHumidity",))
+          rows = cursor.fetchall()
+          db.close()
+          assert len(rows) == 7, len(rows)
+          token = base64.b64encode(("SuperUser:" + password).encode()).decode()
+          differences = []
+          for attempt in (1, 2):
+              for uid, status, location, note in rows:
+                  url = "http://127.0.0.1:52774/api/SC/scdata/v1/issues/" + quote(uid, safe="")
+                  request = Request(url, headers={"Authorization": "Basic " + token})
+                  with urlopen(request, timeout=30) as response:
+                      issue = json.load(response)
+                  for key, expected in (("uid", uid), ("status", status), ("impactedObjectId", location), ("resolutionNote", note)):
+                      if issue.get(key) != expected:
+                          differences.append((attempt, uid, key, expected, issue.get(key)))
+          print("Compared 7 issue details twice across 4 fields. Differences:", differences)
+          assert not differences
+          PY
