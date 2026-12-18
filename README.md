@@ -43,5 +43,5 @@ A plus marks a claim with supporting evidence. File paths below refer to the [wa
 | Find a Bug in Supply Chain Orchestrator | No qualifying reproducible product defect recorded. | |
 | Complete the Survey | Microsoft Forms confirmed receipt on 14 December 2026 for the submission identifying the Basket Builder repository. | + |
 | First Article on Developer Community | [Which supplier should Sam call?](https://community.intersystems.com/post/planning-packing-shift-basket-builder-which-supplier-should-sam-call) Submitted to Developer Community and awaiting moderation. | + |
-| Second Article on Developer Community | Outdoor humidity and warehouse stock checks. Publication pending. | |
+| Second Article on Developer Community | [Using Basket Builder to turn a humidity alert into a warehouse stock check](https://community.intersystems.com/post/using-basket-builder-turn-humidity-alert-warehouse-stock-check). Submitted to Developer Community and awaiting moderation. | + |
 | Video | [Sam’s Monday walkthrough](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.mp4) and [English captions](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Monday-Walkthrough.srt). | + |
