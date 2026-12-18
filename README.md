@@ -11,6 +11,17 @@ Sam manages the packing shift at CrunchCo Distribution. Basket Builder matches r
 3. Open **Supplier delivery performance** to follow an incoming shipment back to the orders that need it. The original promise measures supplier performance. A revised arrival estimate helps Sam plan when the stock will be available.
 4. Open **Weather** to trace an outdoor humidity warning. Sam checks the packing room and inspects the affected lots before recording any stock recovered. Open **Waste saved this week** under Inventory to see the estimated value of confirmed recoveries and follow each reference back to its lot.
 
+## Recover six units and see $15.00 in stock value
+
+Open the [Monday dashboard](https://mrtandmilo.github.io/basket-builder-ipm/) in a fresh private window so the example stays separate from your saved shift. Sam flags eight packs for inspection and confirms that six were used in packing.
+
+1. On the dashboard, open **Inventory** and select **LOT-0015** under **Candy Canes (12 ct)**. The lot starts with 10 packs worth an estimated $25.00.
+2. Expand **Record disposal risk**. Enter **8** for total units at risk and **Damaged outer carton** for the reason. Select **Record disposal risk** to save.
+3. Expand **Confirm recovery**. Enter **6** for **Units recovered**, select **Used in packing**, and enter **PACK-006** as the packing reference. Select **Confirm recovery** to save.
+4. Close the lot details. Under **Inventory**, open **Waste saved this week**. Look for **6 units** and **$15.00**. Find **PACK-006** and select **LOT-0015** to check **Recovery history**.
+
+Six packs at the weighted average purchase cost of $2.50 each give **$15.00 in estimated stock value recovered**. The other two flagged packs remain at risk.
+
 ## Install and verify the shared warehouse
 
 [Download the complete warehouse source and setup guides](https://raw.githubusercontent.com/mrtandmilo/basket-builder-ipm/main/materials/Basket-Builder-Warehouse.zip) and extract the ZIP into its own folder. Open `START-HERE.md` there. The full installation uses Git, Python 3.11, Node.js 20 or later and Docker Compose v2 with Linux containers. Allow ports 11972 and 52774 on the host. A first installation needs internet access for the software and the warehouse snapshot.
